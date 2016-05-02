@@ -16,7 +16,6 @@ JUICE is a framework-agnostic and isomorphic library of UI components that conta
 - Creating a uniform look-and-feel for visitors when they interact with Jibe software
 
 ### Architectural Philosophy
-Architectural Philosophy
 
 "We need to stop thinking like hackers, and instead, be surgeons with the code." - John Hewin Hatcher
 This library was designed with the ideas that each component should be a self-contained set of code. Each component should be split into multiple layers, with each layer abstracting certain parts of the logic.
@@ -26,6 +25,37 @@ This library was designed with the ideas that each component should be a self-co
 * As Each Component is self-contained, certain complicated UI components (like Typeahead, for example) can be created as a composite of a couple smaller, simpler components (ListView and TextInput).
 
 Each component must be able to run on both the server-side, and the client side. If the component requires some set of data, one can expose a "fetch" function that allows the consumer to define the where-and-how the results happen. In addition, no UI component should throw an error. It should have smart defaults, and it should be able to gracefully handle malformed input. Underlying the components is an internal Pub-Sub model of communication. Each component determines when to "publish" state changes. Any other components may "subscribe" to these changes, and fire off actionHandlers in response. This mode of inter-component communication was inspired partly by Facebook's Flux Paradigm.
+
+### Runbook:
+
+- `npm install`, install all dependencies
+- `npm run build`, run the production build
+- `npm run build-dev`, run the dev build (prod build w/out minification and w/verbose logging)
+- `npm run examples`, run the examples:
+
+### Dependencies
+
+* DoT (to be removed)
+* cash
+* spin.js
+* debounce
+* uuid
+* i18n (to be removed)
+* bowser (to be determined if removed)
+* jsdom
+* babel-polyfill
+* post-css (to be removed)
+
+### Build
+- ES6 to ES5 with support for IE9+ via [Babel](https://babeljs.io/)
+- [CSS Next](http://cssnext.io/) used to transpile all CSS into browser specific prefixes, etc
+- all CSS auto [loaded as style tags](https://github.com/webpack/style-loader) into DOM
+- images in-lined as data-uris with [img-loader](https://github.com/thetalecrafter/img-loader)
+- support for ES6 [templates string](https://github.com/bradbenvenuti/template-string-loader) partials
+
+### Roadmap
+
+See [Roadmap](https://github.com/jibeinc/juice/blob/master/ROADMAP.md)
 
 ### Contact
 We hope you find these docs useful. As always, if there is anything you'd like to see here, please ping either @naveedn or @robbie via an email. We do not have a slack / IRC room (for now). 
